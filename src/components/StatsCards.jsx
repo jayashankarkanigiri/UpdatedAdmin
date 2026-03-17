@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 // import "./StatsCards.css"; // Make sure to import the CSS
 
-function StatsCards() {
+function StatsCards({ onCardClick }) {
 
     const stats = [
         {
@@ -51,7 +51,12 @@ function StatsCards() {
     return (
         <div className="statsContainer">
             {stats.map((item, index) => (
-                <div className="statsCard" key={index}>
+                <div 
+                    className="statsCard" 
+                    key={index} 
+                    onClick={() => onCardClick && onCardClick(item.title)}
+                    style={{ cursor: onCardClick ? 'pointer' : 'default' }}
+                >
                     <div className={`percentBadge ${item.percent.startsWith('+') ? 'positive' : 'negative'}`}>
                         {item.percent}
                     </div>

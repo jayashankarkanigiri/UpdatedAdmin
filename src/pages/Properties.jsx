@@ -1,8 +1,7 @@
 import { useState } from "react";
 import Sidebar from "../components/Sidebar";
+import Header from "../components/Header";
 import PropertyDetails from "../components/PropertyDetails";
-import { FaBell, FaUserCircle } from "react-icons/fa";
-
 function Properties() {
   const [properties, setProperties] = useState([
     {
@@ -76,15 +75,14 @@ function Properties() {
     status: "Available"
   });
   const [selectedProperty, setSelectedProperty] = useState(null);
-  const [open, setOpen] = useState(false);
 
   const lightColors = [
-    "#e0e7ff", "#dbeafe", "#d1fae5", "#fed7aa", 
+    "#e0e7ff", "#dbeafe", "#d1fae5", "#fed7aa",
     "#fce7f3", "#e0f2fe", "#f3e8ff", "#fef3c7"
   ];
 
   const getStatusStyle = (status) => {
-    switch(status) {
+    switch (status) {
       case "Rented":
         return { background: "#fee2e2", color: "#991b1b" };
       case "Available":
@@ -108,19 +106,19 @@ function Properties() {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
-    
+
     if (newProperty.name && newProperty.location && newProperty.owner && newProperty.price) {
       const randomColor = lightColors[Math.floor(Math.random() * lightColors.length)];
       const propertyIcons = ["🏢", "🏖️", "🏙️", "🌳", "🏗️", "🏡", "🏘️", "🏠"];
       const randomIcon = propertyIcons[Math.floor(Math.random() * propertyIcons.length)];
-      
+
       const property = {
         id: properties.length + 1,
         ...newProperty,
         color: randomColor,
         icon: randomIcon
       };
-      
+
       setProperties([...properties, property]);
       setNewProperty({
         name: "",
@@ -156,42 +154,12 @@ function Properties() {
     <div className="dashboard">
       <Sidebar />
 
-      <div className="main">
+      <div className="main" style={{ padding: 0 }}>
         {/* Top Header */}
-        <div className="header">
-          <input
-            className="searchBar"
-            type="text"
-            placeholder="Search properties, owners, tenants..."
-          />
-
-          <div className="headerRight">
-            <FaBell className="bellIcon" />
-
-            <div
-              className="adminProfile"
-              onClick={() => setOpen(!open)}
-            >
-              <FaUserCircle size={32} />
-
-              <div className="adminText">
-                <p>Admin User</p>
-                <span>Super Admin</span>
-              </div>
-            </div>
-
-            {open && (
-              <div className="dropdown">
-                <p>Profile</p>
-                <p>Settings</p>
-                <p className="logout">Logout</p>
-              </div>
-            )}
-          </div>
-        </div>
+        <Header />
 
         {/* Properties Content */}
-        <div className="properties-page">
+        <div className="properties-page" style={{ padding: "30px", minHeight: "auto", background: "transparent" }}>
           {/* Header */}
           <div className="page-header">
             <div>
@@ -212,7 +180,7 @@ function Properties() {
             <div className="modal-overlay">
               <div className="modal-content">
                 <h2 className="modal-title">Add New Property</h2>
-                
+
                 <form onSubmit={handleFormSubmit}>
                   <div className="form-group">
                     <label className="form-label">Property Name</label>
@@ -226,7 +194,7 @@ function Properties() {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <label className="form-label">Location</label>
                     <input
@@ -239,7 +207,7 @@ function Properties() {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <label className="form-label">Owner Name</label>
                     <input
@@ -252,7 +220,7 @@ function Properties() {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <label className="form-label">Monthly Rent</label>
                     <input
@@ -265,7 +233,7 @@ function Properties() {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <label className="form-label">Status</label>
                     <select
@@ -278,7 +246,7 @@ function Properties() {
                       <option value="Rented">Rented</option>
                     </select>
                   </div>
-                  
+
                   <div className="modal-actions">
                     <button
                       type="button"
@@ -309,7 +277,7 @@ function Properties() {
                 className="property-card"
               >
                 {/* Colored Header */}
-                <div 
+                <div
                   className="property-header"
                   style={{ backgroundColor: property.color }}
                 >
@@ -321,18 +289,18 @@ function Properties() {
                 {/* Property Details */}
                 <div className="property-details">
                   <h3 className="property-name">{property.name}</h3>
-                  
+
                   <div className="property-info">
                     <div className="info-item">
                       <span className="info-icon">📍</span>
                       <span>{property.location}</span>
                     </div>
-                    
+
                     <div className="info-item">
                       <span className="info-icon">👤</span>
                       <span>{property.owner}</span>
                     </div>
-                    
+
                     <div className="info-item">
                       <span className="info-icon">💰</span>
                       <span>{property.price}</span>
@@ -341,13 +309,13 @@ function Properties() {
 
                   {/* Status Badge */}
                   <div className="property-footer">
-                    <span 
+                    <span
                       className="status-badge"
                       style={getStatusStyle(property.status)}
                     >
                       {property.status}
                     </span>
-                    
+
                     <span className="view-details">
                       View Details →
                     </span>
@@ -369,9 +337,9 @@ function Properties() {
 
           {/* Property Details Modal */}
           {selectedProperty && (
-            <PropertyDetails 
-              property={selectedProperty} 
-              onClose={handleCloseDetails} 
+            <PropertyDetails
+              property={selectedProperty}
+              onClose={handleCloseDetails}
             />
           )}
         </div>

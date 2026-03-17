@@ -1,52 +1,43 @@
-
-
-
-
 import React, { useState } from "react";
-import { FaBell, FaUserCircle } from "react-icons/fa";
+import { FaBell, FaUserCircle, FaChevronDown, FaUser, FaCog, FaSignOutAlt } from "react-icons/fa";
 
 function Header() {
     const [open, setOpen] = useState(false);
 
     return (
-        <div className="headerContainer">
+        <div className="header" style={{ position: "sticky", top: 0, zIndex: 1000, backgroundColor: "white" }}>
 
-            {/* Top header: search + admin section */}
-            <div className="headerTop">
+            <input
+                className="searchBar"
+                type="text"
+                placeholder="Search properties, owners, tenants..."
+            />
 
-                {/* Search bar */}
-                <input
-                    className="search"
-                    placeholder="Search properties, owners, tenants..."
-                />
+            <div className="headerRight">
 
-                {/* Admin section: bell + user */}
-                <div className="adminSection">
+                <FaBell className="bellIcon" />
 
-                    <FaBell className="bell" />
-
-                    <div className="admin" onClick={() => setOpen(!open)}>
-                        <FaUserCircle size={28} />
-                        <div className="adminText">
-                            <p>Admin User</p>
-                            <span>Super Admin</span>
-                        </div>
+                <div
+                    className="adminProfile"
+                    onClick={() => setOpen(!open)}
+                >
+                    <FaUserCircle size={32} color="#6b7280" />
+                    <div className="adminText">
+                        <p>Admin User</p>
+                        <span>Super Admin</span>
                     </div>
-
-                    {open && (
-                        <div className="dropdown">
-                            <p>👤 Profile</p>
-                            <p>⚙️ Settings</p>
-                            <p className="logout">🚪 Logout</p>
-                        </div>
-                    )}
-
+                    <FaChevronDown size={14} color="#6b7280" style={{ marginLeft: "5px" }} />
                 </div>
 
-            </div>
+                {open && (
+                    <div className="dropdown">
+                        <p style={{ display: 'flex', alignItems: 'center' }}><FaUser style={{ marginRight: "8px" }} /> Profile</p>
+                        <p style={{ display: 'flex', alignItems: 'center' }}><FaCog style={{ marginRight: "8px" }} /> Settings</p>
+                        <p className="logout" style={{ display: 'flex', alignItems: 'center' }}><FaSignOutAlt style={{ marginRight: "8px" }} /> Logout</p>
+                    </div>
+                )}
 
-            {/* Divider line below header */}
-            <div className="dividerLine"></div>
+            </div>
 
         </div>
     );
