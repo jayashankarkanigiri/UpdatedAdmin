@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 
 import Dashboard from "./pages/Dashboard";
 import Owners from "./pages/Owners";
-import Tenants from "./pages/Tenants";
+// import Tenants from "./pages/Tenants";
 import Properties from "./pages/Properties";
 import Bookings from "./pages/Bookings";
 import Payments from "./pages/Payments";
@@ -46,7 +46,7 @@ function App() {
                         <>
                             <Route path="/" element={<Dashboard onLogout={handleLogout} />} />
                             <Route path="/owners" element={<Owners onLogout={handleLogout} />} />
-                            <Route path="/tenants" element={<Tenants onLogout={handleLogout} />} />
+                            {/* <Route path="/tenants" element={<Tenants onLogout={handleLogout} />} /> */}
                             <Route path="/properties" element={<Properties onLogout={handleLogout} />} />
                             <Route path="/bookings" element={<Bookings onLogout={handleLogout} />} />
                             <Route path="/payments" element={<Payments onLogout={handleLogout} />} />

@@ -46,12 +46,12 @@ function Sidebar() {
                     </Link>
                 </li>
 
-                <li className={location.pathname === "/tenants" ? "active" : ""}>
+                {/* <li className={location.pathname === "/tenants" ? "active" : ""}>
                     <Link to="/tenants">
                         <FaUserFriends />
                         <span>Tenants</span>
                     </Link>
-                </li>
+                </li> */}
 
                 <li className={location.pathname === "/properties" ? "active" : ""}>
                     <Link to="/properties">
