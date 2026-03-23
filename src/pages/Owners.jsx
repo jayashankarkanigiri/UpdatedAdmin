@@ -67,7 +67,7 @@ const owners = [
     }
 ];
 
-function Owners() {
+function Owners({ onLogout }) {
 
     const [selectedOwner, setSelectedOwner] = useState(null);
     const [showVerification, setShowVerification] = useState(false);
@@ -82,7 +82,7 @@ function Owners() {
             <Sidebar />
 
             <div className="main" style={{ padding: 0 }}>
-                <Header />
+                <Header onLogout={onLogout} />
 
                 <div className="owners-container" style={{ padding: "30px" }}>
 

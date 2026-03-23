@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaBell, FaUserCircle, FaChevronDown, FaUser, FaCog, FaSignOutAlt } from "react-icons/fa";
 
-function Header() {
+function Header({ onLogout }) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -33,7 +33,7 @@ function Header() {
                     <div className="dropdown">
                         <p style={{ display: 'flex', alignItems: 'center' }}><FaUser style={{ marginRight: "8px" }} /> Profile</p>
                         <p style={{ display: 'flex', alignItems: 'center' }}><FaCog style={{ marginRight: "8px" }} /> Settings</p>
-                        <p className="logout" style={{ display: 'flex', alignItems: 'center' }}><FaSignOutAlt style={{ marginRight: "8px" }} /> Logout</p>
+                        <p className="logout" onClick={onLogout} style={{ display: 'flex', alignItems: 'center' }}><FaSignOutAlt style={{ marginRight: "8px" }} /> Logout</p>
                     </div>
                 )}
 

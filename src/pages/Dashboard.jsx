@@ -5,7 +5,7 @@ import ActivityTable from "../components/ActivityTable";
 import ChartsSection from "../components/ChartsSection";
 import Header from "../components/Header";
 
-function Dashboard() {
+function Dashboard({ onLogout }) {
 
     const [activeTab, setActiveTab] = useState("overview");
 
@@ -133,7 +133,7 @@ function Dashboard() {
             <div className="main" style={{ padding: 0 }}>
 
                 {/* Top Header */}
-                <Header />
+                <Header onLogout={onLogout} />
 
                 <div style={{ padding: '0 30px 30px 30px' }}>
                     {/* Welcome Text */}

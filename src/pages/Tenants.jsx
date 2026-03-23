@@ -65,7 +65,7 @@ const tenants = [
     }
 ];
 
-function Tenants() {
+function Tenants({ onLogout }) {
 
     const [selectedTenant, setSelectedTenant] = useState(null);
     const [showVerification, setShowVerification] = useState(false);
@@ -80,7 +80,7 @@ function Tenants() {
             <Sidebar />
 
             <div className="main" style={{ padding: 0 }}>
-                <Header />
+                <Header onLogout={onLogout} />
 
                 <div className="tenants-container" style={{ padding: "30px" }}>
 

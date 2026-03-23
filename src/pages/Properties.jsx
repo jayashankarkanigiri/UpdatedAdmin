@@ -2,7 +2,7 @@ import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import PropertyDetails from "../components/PropertyDetails";
-function Properties() {
+function Properties({ onLogout }) {
   const [properties, setProperties] = useState([
     {
       id: 1,
@@ -156,7 +156,7 @@ function Properties() {
 
       <div className="main" style={{ padding: 0 }}>
         {/* Top Header */}
-        <Header />
+        <Header onLogout={onLogout} />
 
         {/* Properties Content */}
         <div className="properties-page" style={{ padding: "30px", minHeight: "auto", background: "transparent" }}>
